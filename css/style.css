@@ -1,0 +1,248 @@
+:root{
+      /* Fondo morado */
+      --bg1:#0b0620;
+      --bg2:#1a0b2e;
+
+      --card: rgba(255,255,255,.085);
+      --card2: rgba(255,255,255,.13);
+      --text:#f5f5f7;
+      --muted: rgba(245,245,247,.76);
+
+      /* Acentos morados (más coherente con el fondo) */
+      --accent:#a855f7;   /* violeta */
+      --accent2:#7c3aed;  /* morado profundo */
+
+      --shadow: 0 20px 60px rgba(0,0,0,.48);
+      --radius: 22px;
+
+      /* “Gutters” responsive */
+      --pad: clamp(14px, 2.8vw, 22px);
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x:hidden;
+
+      /* MISMA IDEA DE FONDO, SOLO MÁS MORADO */
+      background:
+        radial-gradient(1200px 800px at 20% 18%, rgba(124,58,237,.30), transparent 60%),
+        radial-gradient(900px 700px at 80% 30%, rgba(168,85,247,.22), transparent 55%),
+        radial-gradient(900px 700px at 55% 85%, rgba(124,58,237,.16), transparent 62%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+    }
+
+    /* Canvas para corazoncitos */
+    canvas{
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events:none;
+    }
+
+    .wrap{
+      width: min(980px, 94vw);
+      margin: clamp(18px, 4vw, 44px) auto;
+      padding: var(--pad);
+      position: relative;
+      z-index: 1;
+    }
+
+    .top{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      margin-bottom: clamp(12px, 2.5vw, 18px);
+    }
+
+    .badge{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.085);
+      border: 1px solid rgba(255,255,255,.13);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      max-width: 100%;
+    }
+
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--accent));
+      box-shadow: 0 0 18px rgba(168,85,247,.55);
+      flex: 0 0 auto;
+    }
+
+    .badge small{
+      color: var(--muted);
+      display:block;
+      overflow:hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 70vw;
+    }
+
+    /* Grid responsive mejorado */
+    .grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: clamp(12px, 2.5vw, 18px);
+      align-items: start;
+    }
+    @media (max-width: 900px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background: linear-gradient(180deg, var(--card), rgba(255,255,255,.045));
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      padding: var(--pad);
+      position: relative;
+      overflow:hidden;
+    }
+
+    .glow{
+      position:absolute;
+      inset:-120px -120px auto auto;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(168,85,247,.25), transparent 60%);
+      filter: blur(2px);
+      transform: rotate(18deg);
+      pointer-events:none;
+    }
+
+    h1{
+      margin: 0 0 10px;
+      font-size: clamp(26px, 5.2vw, 44px);
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      word-wrap: break-word;
+    }
+
+    .subtitle{
+      color: var(--muted);
+      margin: 0 0 18px;
+      font-size: clamp(14px, 2.8vw, 15px);
+      line-height: 1.6;
+    }
+
+    /* Botones responsive: se acomodan y en móvil se estiran */
+    .btnRow{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    button{
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor:pointer;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: .01em;
+      background: linear-gradient(135deg, rgba(168,85,247,.98), rgba(124,58,237,.92));
+      box-shadow: 0 14px 40px rgba(168,85,247,.16);
+      transition: transform .12s ease, filter .12s ease;
+      flex: 1 1 auto;
+      min-width: 170px;
+    }
+    button:hover{ transform: translateY(-1px); filter: brightness(1.05); }
+    button:active{ transform: translateY(0px) scale(.99); }
+
+    .ghost{
+      background: rgba(255,255,255,.085);
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: none;
+      font-weight: 650;
+    }
+
+    @media (max-width: 520px){
+      .btnRow{ gap: 10px; }
+      button{
+        width: 100%;
+        min-width: 0;
+        flex: 1 1 100%;
+      }
+      .badge{
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+
+    .note{
+      margin-top: 16px;
+      padding: 14px 14px;
+      border-radius: 16px;
+      background: rgba(0,0,0,.20);
+      border: 1px dashed rgba(255,255,255,.20);
+      color: rgba(245,245,247,.92);
+      line-height: 1.75;
+      position: relative;
+    }
+
+    .hidden{ display:none; }
+
+    .type{ white-space: pre-wrap; }
+
+    .sideTitle{
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: rgba(245,245,247,.92);
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .list{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin: 0;
+      padding: 0;
+      list-style:none;
+    }
+
+    .pill{
+      padding: 12px 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.075);
+      border: 1px solid rgba(255,255,255,.13);
+      color: rgba(245,245,247,.92);
+      line-height: 1.5;
+    }
+    .pill b{ color:#fff; }
+
+    .footer{
+      margin-top: 16px;
+      text-align:center;
+      color: rgba(245,245,247,.65);
+      font-size: 12px;
+      padding-bottom: 10px;
+    }
+
+    /* Mini animación */
+    .pop{ animation: pop .55s ease both; }
+    @keyframes pop{
+      from{ transform: translateY(10px); opacity: 0; }
+      to{ transform: translateY(0); opacity: 1; }
+    }
+
+@media only screen and (min-width: 901px){
+  .container-center{
+    /* text-align: center; */
+  }
+}
